@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tharun | Full-Stack Developer & AI Enthusiast</title>
+  <meta name="description"
+    content="Portfolio of Pasumarthi Rupa Tharun — Information Technology undergraduate specializing in full-stack development and AI-driven systems." />
+  <meta property="og:title" content="Tharun | Full-Stack Developer" />
+  <meta property="og:description" content="IT undergraduate building scalable apps and AI systems." />
+  <link rel="stylesheet" href="index.css" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">Tharun.dev</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark mode">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#experience" onclick="closeMenu()">Experience</a>
+    <a href="#achievements" onclick="closeMenu()">Achievements</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-content reveal">
+      <p class="hero-eyebrow">
+        <span class="dot"></span>
+        Available for opportunities
+      </p>
+      <h1 class="hero-name">
+        Pasumarthi<br><span class="gradient-text">Rupa Tharun</span>
+      </h1>
+      <p class="hero-title">
+        Full-Stack Developer &amp; <span class="typed-wrapper"><span id="typed"></span><span
+            class="cursor">|</span></span>
+      </p>
+      <p class="hero-desc">
+        Information Technology undergraduate building scalable applications, AI-driven systems, and real-world
+        solutions. Passionate about clean code, great UX, and impactful tech.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">
+          <i class="fa-solid fa-rocket"></i> View Projects
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <i class="fa-solid fa-paper-plane"></i> Get In Touch
+        </a>
+        <a href="Resume_Tharun.pdf" download="Resume_Tharun.pdf" class="btn-secondary">
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+      </div>
+      <div class="hero-socials">
+        <a href="mailto:tharunplatinum06@gmail.com" class="social-link" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+        <a href="https://github.com/Tharun-Pasumarthi" target="_blank" class="social-link" title="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/tharun-pasumarthi" target="_blank" class="social-link" title="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal reveal-delay-2">
+      <div class="avatar-container">
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring-inner"></div>
+        <img src="avatar.png" alt="Tharun" class="avatar-img" />
+        <div class="avatar-badge">
+          <div class="badge-gpa">8.51</div>
+          <div style="font-size:0.7rem;color:var(--text-muted)">GPA / 10.0</div>
+        </div>
+        <!-- Floating tech chips -->
+        <div class="float-card fc-1"><i class="fa-brands fa-java"></i> Spring Boot</div>
+        <div class="float-card fc-2"><i class="fa-solid fa-brain"></i> AI / ML</div>
+        <div class="float-card fc-3"><i class="fa-brands fa-react"></i> React</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <div class="stat-number" data-target="3">0</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number" data-target="99">0</div>
+        <div class="stat-label">% ML Accuracy</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number" data-target="500">0</div>
+        <div class="stat-label">Concurrent Users</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number" data-target="30">0</div>
+        <div class="stat-label">% Error Reduction</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <p class="section-tag"><i class="fa-solid fa-user"></i> About Me</p>
+    <h2 class="section-title">Turning ideas into <span>digital reality</span></h2>
+    <div class="about-grid">
+      <div class="about-info reveal">
+        <p>
+          I'm a B.Tech Information Technology student at Sagi Rama Krishnam College of Engineering, passionate about
+          building technology that solves real problems. I specialize in full-stack development with a love for
+          AI-driven architectures.
+        </p>
+        <p>
+          From designing secure attendance systems to engineering AI-powered hiring platforms, I bring a product-first
+          mindset to every project — focusing on scalability, security, and exceptional user experience.
+        </p>
+        <p>
+          When I'm not coding, I'm mentoring juniors at the Coding Club, competing in hackathons, or exploring the
+          latest in machine learning research.
+        </p>
+        <div class="info-chips">
+          <span class="chip"><i class="fa-solid fa-map-pin"></i> India</span>
+          <span class="chip"><i class="fa-solid fa-graduation-cap"></i> B.Tech IT</span>
+          <span class="chip"><i class="fa-solid fa-code"></i> Open Source</span>
+          <span class="chip"><i class="fa-solid fa-trophy"></i> Hackathon Winner</span>
+          <span class="chip"><i class="fa-solid fa-users"></i> Coding Club Lead</span>
+        </div>
+      </div>
+      <div class="education-card reveal reveal-delay-1">
+        <div class="edu-badge">Education</div>
+        <div class="edu-college">Sagi Rama Krishnam College of Engineering</div>
+        <div class="edu-degree">B.Tech in Information Technology</div>
+        <div class="edu-meta">
+          <div>
+            <div class="edu-gpa">8.51<span style="font-size:1rem;font-weight:500;color:var(--text-muted)"> /10</span>
+            </div>
+            <div class="edu-gpa-label">Current GPA</div>
+          </div>
+          <div class="edu-years">Sep 2023 — Apr 2027</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills">
+    <p class="section-tag"><i class="fa-solid fa-layer-group"></i> Technical Skills</p>
+    <h2 class="section-title">My <span>tech stack</span></h2>
+    <p class="section-sub">Technologies and tools I use to build modern, scalable applications.</p>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-icon"><i class="fa-solid fa-terminal"></i></div>
+        <div class="skill-cat-name">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">C</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-1">
+        <div class="skill-cat-icon"><i class="fa-solid fa-code"></i></div>
+        <div class="skill-cat-name">Frameworks & Web</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express.js</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-2">
+        <div class="skill-cat-icon"><i class="fa-solid fa-database"></i></div>
+        <div class="skill-cat-name">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MongoDB</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Firebase</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+      <div class="skill-category reveal reveal-delay-3">
+        <div class="skill-cat-icon"><i class="fa-solid fa-microchip"></i></div>
+        <div class="skill-cat-name">Machine Learning</div>
+        <div class="skill-tags">
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">OpenCV</span>
+          <span class="skill-tag">MediaPipe</span>
+          <span class="skill-tag">Data Preprocessing</span>
+          <span class="skill-tag">Model Training</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <p class="section-tag"><i class="fa-solid fa-diagram-project"></i> Projects</p>
+    <h2 class="section-title">Things I've <span>built</span></h2>
+    <p class="section-sub">A selection of real-world applications I've engineered from scratch.</p>
+    <div class="projects-grid">
+
+      <!-- Project 1 -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon"><i class="fa-solid fa-handshake"></i></div>
+          <div class="project-links">
+            <a href="https://github.com/Penjarla-adithya18/Hyperlocal" target="_blank" class="project-link-btn"
+              title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://hyperlocal-sepia.vercel.app/" class="project-link-btn" target="_blank" title="Live Demo">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-name">Hyperlocal AI Job & Skill Matching Platform</h3>
+        <ul class="project-bullets">
+          <li>AI-driven hiring enabling resume-free recruitment via automated skill extraction</li>
+          <li>Escrow-based payments & behavior-driven trust scoring to reduce fraud</li>
+          <li>Real-time communication with multilingual voice-enabled search</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">MongoDB</span>
+          <span class="stack-tag">AI/ML</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card reveal reveal-delay-1">
+        <div class="project-header">
+          <div class="project-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="project-links">
+            <a href="https://github.com/Tharun-Pasumarthi" target="_blank" class="project-link-btn" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="project-link-btn" target="_blank" title="Live Demo">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-name">SyncCampus — Secure College Event Platform</h3>
+        <ul class="project-bullets">
+          <li>QR-based + OTP attendance system reducing manual errors by 30%</li>
+          <li>99% verification accuracy for secure, seamless user check-ins</li>
+          <li>Supports 500+ concurrent users via Redis caching & PostgreSQL indexing</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">Redis</span>
+          <span class="stack-tag">React</span>
+          <span class="stack-tag">Firebase</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-header">
+          <div class="project-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+          <div class="project-links">
+            <a href="https://github.com/Tharun-Pasumarthi/SignLanguageDetection" target="_blank"
+              class="project-link-btn" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="#" class="project-link-btn" target="_blank" title="Live Demo">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+        <h3 class="project-name">Sign Language Detection System</h3>
+        <ul class="project-bullets">
+          <li>Real-time sign language recognition using MediaPipe + TensorFlow</li>
+          <li>99% accuracy across precision, recall, and F1-score metrics</li>
+          <li>Bridges communication gap for hearing-impaired users</li>
+        </ul>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">TensorFlow</span>
+          <span class="stack-tag">MediaPipe</span>
+          <span class="stack-tag">OpenCV</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience">
+    <p class="section-tag"><i class="fa-solid fa-briefcase"></i> Experience</p>
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <p class="section-sub">Roles where I've contributed, learned, and shipped.</p>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-role">Freelance Web Developer</div>
+          <div class="timeline-company">E-commerce Product Showcase</div>
+          <span class="timeline-duration">Freelance</span>
+          <p class="timeline-desc">Delivered a responsive product showcase platform improving client visibility and user
+            engagement across mobile and desktop devices.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-role">Web Developer Intern</div>
+          <div class="timeline-company">Elevate Labs (Remote)</div>
+          <span class="timeline-duration">Oct 2024 — Dec 2024</span>
+          <p class="timeline-desc">Implemented responsive and user-friendly interfaces using React, HTML, CSS, and
+            JavaScript. Launched CollegeCrafter — a production-ready web application deployed on Netlify.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-role">Full Stack Developer Trainee</div>
+          <div class="timeline-company">Eduskills (Remote)</div>
+          <span class="timeline-duration">Training Program</span>
+          <p class="timeline-desc">Engineered full-stack applications with integrated backend services and database
+            systems, deepening expertise across the entire development stack.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-role">Executive Body Member — Coding Club</div>
+          <div class="timeline-company">SRKR Engineering College</div>
+          <span class="timeline-duration">Aug 2025 — Present</span>
+          <p class="timeline-desc">Mentored juniors in C programming and web development fundamentals. Coordinated and
+            executed HackOverflow-2K25, a college-level hackathon.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== ACHIEVEMENTS & CERTIFICATIONS ========== -->
+  <section id="achievements">
+    <p class="section-tag"><i class="fa-solid fa-star"></i> Achievements & Certifications</p>
+    <h2 class="section-title">Wins & <span>Recognition</span></h2>
+    <p class="section-sub">Milestones and credentials that define my journey.</p>
+    <div class="ach-grid">
+      <!-- Achievements -->
+      <div>
+        <h3
+          style="font-size:1rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem;">
+          <i class="fa-solid fa-trophy" style="color:var(--accent-blue);margin-right:0.5rem"></i>Achievements
+        </h3>
+        <div class="ach-card reveal">
+          <div class="ach-icon"><i class="fa-solid fa-medal"></i></div>
+          <div>
+            <div class="ach-title">3rd Prize — Udbhav2K26</div>
+            <div class="ach-sub">National-Level Hackathon</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;" class="ach-card reveal reveal-delay-1">
+          <div class="ach-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <div class="ach-title">HackOverflow-2K25</div>
+            <div class="ach-sub">Coordinated & Executed — SRKR Coding Club</div>
+          </div>
+        </div>
+      </div>
+      <!-- Certifications -->
+      <div>
+        <h3
+          style="font-size:1rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem;">
+          <i class="fa-solid fa-certificate" style="color:var(--accent-blue);margin-right:0.5rem"></i>Certifications
+        </h3>
+        <div class="cert-card reveal" style="margin-bottom:1rem;">
+          <div class="cert-icon"><i class="fa-brands fa-java"></i></div>
+          <div>
+            <div class="cert-title">DSA using Java</div>
+            <div class="cert-sub">Apna College</div>
+          </div>
+        </div>
+        <div class="cert-card reveal reveal-delay-1" style="margin-bottom:1rem;">
+          <div class="cert-icon"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <div class="cert-title">Java — 3 Star</div>
+            <div class="cert-sub">HackerRank</div>
+          </div>
+        </div>
+        <div class="cert-card reveal reveal-delay-2">
+          <div class="cert-icon"><i class="fa-solid fa-table-list"></i></div>
+          <div>
+            <div class="cert-title">SQL (Basic)</div>
+            <div class="cert-sub">HackerRank</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <p class="section-tag"><i class="fa-solid fa-envelope"></i> Contact</p>
+    <h2 class="section-title">Let's <span>connect</span></h2>
+    <p class="section-sub">Have an opportunity, project, or just want to say hi? I'd love to hear from you.</p>
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon-wrap"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">tharunplatinum06@gmail.com</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-1">
+          <div class="contact-icon-wrap"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">India</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-2">
+          <div class="contact-icon-wrap"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <div class="contact-value"><a href="https://github.com/Tharun-Pasumarthi" target="_blank"
+                style="color:inherit;">github.com/Tharun-Pasumarthi</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-3">
+          <div class="contact-icon-wrap"><i class="fa-brands fa-linkedin-in"></i></div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <div class="contact-value"><a href="https://www.linkedin.com/in/tharun-pasumarthi" target="_blank"
+                style="color:inherit;">linkedin.com/in/tharun-pasumarthi</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal reveal-delay-1">
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-input" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about your project or opportunity..."
+              required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>Designed &amp; Built with ❤️ by <span>Pasumarthi Rupa Tharun</span> &copy; 2026</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop" onclick="scrollToTop()" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
