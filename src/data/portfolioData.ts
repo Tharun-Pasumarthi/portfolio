@@ -381,34 +381,72 @@ export const CERTIFICATIONS = [
 export const LINKEDIN_CERTS_URL =
   'https://www.linkedin.com/in/tharun-pasumarthi/details/certifications/';
 
-export const CONSISTENCY = [
+export interface ConsistencyItem {
+  platform: string;
+  baseStreak: number;
+  /** YYYY-MM-DD anchor date in IST (Asia/Kolkata) when baseStreak was exact */
+  anchorDate: string;
+  unit: string;
+  label: string;
+  detail: string;
+  accent: string;
+  badge: string;
+  logo: string;
+  logoType: 'svg' | 'icon';
+  inviteUrl: string;
+  inviteLabel: string;
+  buddyCode?: string;
+}
+
+/**
+ * Calculates live daily streak (+1 every calendar day in IST / Asia/Kolkata).
+ * To resync later, just update `baseStreak` and `anchorDate`.
+ */
+export function getLiveStreak(baseStreak: number, anchorDate: string): number {
+  const istNow = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+
+  const [ay, am, ad] = anchorDate.split('-').map(Number);
+  const [ny, nm, nd] = istNow.split('-').map(Number);
+  const anchorUtc = Date.UTC(ay, am - 1, ad);
+  const todayUtc = Date.UTC(ny, nm - 1, nd);
+  const diffDays = Math.max(0, Math.floor((todayUtc - anchorUtc) / 86_400_000));
+  return baseStreak + diffDays;
+}
+
+export const CONSISTENCY: ConsistencyItem[] = [
   {
     platform: 'Duolingo',
-    streak: '365',
+    baseStreak: 365,
+    anchorDate: '2026-12-29',
     unit: 'DAY STREAK',
     label: 'Learning German',
-    detail: 'One full year of showing up every single day — proof of long-term consistency and focus.',
+    detail: 'Showing up every single day (+1 daily) — proof of long-term consistency and focus.',
     accent: '#58CC02',
     badge: '🇩🇪 German',
     logo: '/images/duolingo-logo.svg',
-    logoType: 'svg' as const,
+    logoType: 'svg',
     inviteUrl: 'https://www.duolingo.com/profile/TharunPasu4?via=share_profile_link',
     inviteLabel: 'Add Buddy',
-    buddyCode: undefined as string | undefined,
   },
   {
     platform: 'Airlearn',
-    streak: '65',
+    baseStreak: 65,
+    anchorDate: '2026-12-29',
     unit: 'DAY STREAK',
     label: 'Learning Kannada',
-    detail: 'Building daily cross-cultural communication habits right alongside engineering & cybersecurity.',
+    detail: 'Building daily cross-cultural communication habits (+1 daily) alongside engineering & cybersecurity.',
     accent: '#FFCE00',
     badge: '🇮🇳 Kannada',
     logo: '/images/airlearn-logo.png',
-    logoType: 'icon' as const,
+    logoType: 'icon',
     inviteUrl: 'https://join.airlearn.com/aybs/o7iedb2o',
     inviteLabel: 'Start Buddy Streak',
-    buddyCode: 'MNXOVT4835' as string | undefined,
+    buddyCode: 'MNXOVT4835',
   },
 ];
 
