@@ -17,6 +17,7 @@ import {
   LINKEDIN_CERTS_URL,
   CREDLY_URL,
   CONSISTENCY,
+  getLiveStreak,
   MOMENTS,
 } from '../data/portfolioData';
 import { GitHubStats } from './GitHubStats';
@@ -316,7 +317,7 @@ export function AboutSection() {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="font-display text-5xl sm:text-6xl leading-[0.88] text-black">
-                      {habit.streak}
+                      {getLiveStreak(habit.baseStreak, habit.anchorDate)}
                     </p>
                     <p className="font-mono text-[9px] font-bold tracking-[0.18em] opacity-80 mt-1">
                       {habit.unit}
