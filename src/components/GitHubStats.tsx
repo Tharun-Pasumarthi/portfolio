@@ -109,6 +109,37 @@ export function GitHubStats() {
 
     async function load() {
       try {
+        // 1. Prefer Cloudflare Worker edge-cached endpoint (zero client rate limits!)
+        const edgeRes = await fetch('/api/github');
+        if (edgeRes.ok) {
+          const contentType = edgeRes.headers.get('content-type') ?? '';
+          if (contentType.includes('application/json')) {
+            const payload = (await edgeRes.json()) as {
+              publicRepos?: number | null;
+              totalLastYear?: number | null;
+              currentStreak?: number;
+              longestStreak?: number;
+              peakDay?: ContribDay | null;
+              topLangs?: LangStat[];
+              contributions?: ContribDay[];
+            };
+            if (active && Array.isArray(payload.contributions) && payload.contributions.length > 0) {
+              setData({
+                publicRepos: payload.publicRepos ?? 61,
+                totalLastYear: payload.totalLastYear ?? 775,
+                currentStreak: payload.currentStreak ?? 0,
+                longestStreak: payload.longestStreak ?? 0,
+                peakDay: payload.peakDay ?? null,
+                topLangs: payload.topLangs && payload.topLangs.length > 0 ? payload.topLangs : FALLBACK_LANGS,
+                contributions: payload.contributions,
+                live: true,
+              });
+              return;
+            }
+          }
+        }
+
+        // 2. Fallback to direct public APIs during plain local `vite dev`
         const [userRes, contribRes, reposRes] = await Promise.all([
           fetch(`https://api.github.com/users/${USERNAME}`),
           fetch(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`),
