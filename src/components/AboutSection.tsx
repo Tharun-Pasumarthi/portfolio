@@ -361,46 +361,76 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* === 6. MOMENTS & COMMUNITY GALLERY === */}
+        {/* === 6. MOMENTS & COMMUNITY EDITORIAL GALLERY === */}
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FFCE00] mb-5 flex items-center gap-2">
-            <Camera className="w-4 h-4" />
-            Moments &amp; Community
-          </p>
-          <TreasurerVideoCard />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-            {MOMENTS.map((moment, idx) => (
-              <motion.div
-                key={moment.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="group overflow-hidden rounded-3xl border border-white/15 bg-white/[0.03] flex flex-col hover:border-[#FFCE00]/50 transition-colors"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FFCE00] mb-2 flex items-center gap-2">
+                <Camera className="w-4 h-4" />
+                Moments &amp; Community
+              </p>
+              <h2 className="font-display uppercase text-3xl sm:text-5xl leading-[0.94] text-white">
+                Hackathons, workshops &amp; <span className="text-[#FFCE00]">the crew</span>.
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span className="rounded-full bg-[#FFCE00] text-black font-bold px-3 py-1">
+                3rd Prize Udbhav2K26
+              </span>
+              <span className="rounded-full bg-[#5214FF] text-white font-bold px-3 py-1">
+                7+ Workshops
+              </span>
+              <span className="rounded-full border border-white/20 text-white/85 px-3 py-1">
+                HackOverflow-2K25 &amp; 2K26
+              </span>
+            </div>
+          </div>
+
+          {/* Asymmetric Magazine Bento: Autoplay Video Left + Stacked Wide Photos Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-5">
+              <TreasurerVideoCard />
+            </div>
+
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              {MOMENTS.map((moment, idx) => (
+                <motion.div
+                  key={moment.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                  className="group relative flex-1 overflow-hidden rounded-3xl border border-white/15 bg-black hover:border-[#FFCE00]/60 transition-colors min-h-[240px] sm:min-h-[290px]"
+                >
                   <img
                     src={moment.image}
                     alt={moment.title}
                     className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   />
+                  {/* Sleek dark editorial overlay */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+
                   <span className="absolute top-4 left-4 rounded-full bg-[#FFCE00] text-black px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
                     {moment.tag}
                   </span>
-                </div>
-                <div className="p-6 flex flex-1 flex-wrap items-end justify-between gap-4">
-                  <div>
-                    <h3 className="font-display uppercase text-2xl sm:text-3xl text-white leading-tight">
-                      {moment.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm text-white/70 max-w-lg">
-                      {moment.caption}
-                    </p>
+
+                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <h3 className="font-display uppercase text-2xl sm:text-3xl text-white leading-tight">
+                        {moment.title}
+                      </h3>
+                      <p className="mt-1 text-xs sm:text-sm text-white/80 max-w-lg">
+                        {moment.caption}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-3 py-1 font-mono text-[11px] text-[#FFCE00]">
+                      {moment.year}
+                    </span>
                   </div>
-                  <span className="font-mono text-xs text-[#FFCE00]">{moment.year}</span>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
