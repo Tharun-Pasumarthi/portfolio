@@ -105,7 +105,7 @@ export function Hero({ onOpenReel, ready }: HeroProps) {
             initial={{ opacity: 0, scale: 0.78, y: 24 }}
             animate={ready ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0 }}
             transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="relative sm:absolute sm:left-[1%] lg:left-[2%] sm:bottom-[-6%] lg:bottom-[-4%] mt-[-1.25rem] sm:mt-0 w-[235px] sm:w-[270px] lg:w-[340px] xl:w-[375px] z-20 pointer-events-none select-none"
+            className="relative sm:absolute sm:left-[1%] lg:left-[2%] sm:bottom-[-6%] lg:bottom-[-4%] mt-[-0.75rem] sm:mt-0 w-[205px] sm:w-[270px] lg:w-[340px] xl:w-[375px] z-20 pointer-events-none select-none"
           >
             {/* Solid pure black circle framing the character */}
             <div className="relative rounded-full p-2.5 bg-black shadow-[0_24px_60px_rgba(0,0,0,0.45)] animate-float-gentle">
@@ -119,7 +119,7 @@ export function Hero({ onOpenReel, ready }: HeroProps) {
         </div>
 
         {/* === INTRO COPY + DEMO REEL TILE (Exact Likely Story .intro Pattern) === */}
-        <div className="relative z-20 mt-14 sm:mt-24 lg:mt-32 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="relative z-20 mt-8 sm:mt-24 lg:mt-32 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
