@@ -135,16 +135,16 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                       {project.starred && (
-                        <Star className="hidden sm:block w-4 h-4 text-[#FFCE00] fill-[#FFCE00]" />
+                        <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFCE00] fill-[#FFCE00]" />
                       )}
                       {project.liveUrl && (
-                        <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-black text-[#FFCE00] px-2.5 py-1 font-mono text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-black text-[#FFCE00] px-2 sm:px-2.5 py-0.5 sm:py-1 font-mono text-[9px] sm:text-[10px] font-bold">
                           LIVE
                         </span>
                       )}
-                      <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white group-hover:text-[#FFCE00] transition-colors">
+                      <span className="hidden sm:inline font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white group-hover:text-[#FFCE00] transition-colors">
                         VIEW
                       </span>
                     </div>
