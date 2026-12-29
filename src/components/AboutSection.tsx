@@ -401,30 +401,35 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: idx * 0.08 }}
-                  className="group relative flex-1 overflow-hidden rounded-3xl border border-white/15 bg-black hover:border-[#FFCE00]/60 transition-colors min-h-[240px] sm:min-h-[290px]"
+                  className="group flex flex-1 flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0A0A10] hover:border-[#FFCE00]/60 transition-colors"
                 >
-                  <img
-                    src={moment.image}
-                    alt={moment.title}
-                    className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                  />
-                  {/* Sleek dark editorial overlay */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  {/* Clean unobstructed photo frame (no text covering any faces) */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+                    <img
+                      src={moment.image}
+                      alt={moment.title}
+                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] ${
+                        moment.id === 'coding-club-family'
+                          ? 'object-[50%_68%]'
+                          : 'object-[50%_35%]'
+                      }`}
+                    />
+                    <span className="absolute top-3.5 left-3.5 rounded-full bg-[#FFCE00] text-black px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
+                      {moment.tag}
+                    </span>
+                  </div>
 
-                  <span className="absolute top-4 left-4 rounded-full bg-[#FFCE00] text-black px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg">
-                    {moment.tag}
-                  </span>
-
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-wrap items-end justify-between gap-3">
+                  {/* Crisp caption bar cleanly beneath the photo */}
+                  <div className="p-4 sm:p-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h3 className="font-display uppercase text-2xl sm:text-3xl text-white leading-tight">
+                      <h3 className="font-display uppercase text-xl sm:text-2xl text-white leading-tight">
                         {moment.title}
                       </h3>
-                      <p className="mt-1 text-xs sm:text-sm text-white/80 max-w-lg">
+                      <p className="mt-1 text-xs sm:text-sm text-white/70 max-w-lg">
                         {moment.caption}
                       </p>
                     </div>
-                    <span className="rounded-full bg-white/10 border border-white/20 backdrop-blur-md px-3 py-1 font-mono text-[11px] text-[#FFCE00]">
+                    <span className="rounded-full bg-white/10 border border-white/20 px-3 py-1 font-mono text-[11px] text-[#FFCE00] shrink-0">
                       {moment.year}
                     </span>
                   </div>
