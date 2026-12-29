@@ -125,14 +125,14 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
       )}
 
       {project.id === 'clipmesh' && (
-        <div className="relative flex flex-col items-center gap-4 px-6">
-          <div className="flex items-center gap-4 sm:gap-6">
+        <div className="relative flex flex-col items-center gap-3 sm:gap-4 px-4 sm:px-6 text-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
             {['Device A', 'E2EE Relay', 'Device B'].map((label, i) => (
-              <div key={label} className="flex items-center gap-4 sm:gap-6">
+              <div key={label} className="flex items-center gap-2 sm:gap-4">
                 <motion.div
                   animate={{ y: i === 1 ? [0, -6, 0] : [0, 4, 0] }}
                   transition={{ duration: 3, repeat: Infinity, delay: i * 0.35 }}
-                  className={`rounded-2xl border px-4 py-3 font-mono text-[10px] sm:text-xs font-semibold shadow-lg ${
+                  className={`rounded-2xl border px-3 sm:px-4 py-2 sm:py-3 font-mono text-[10px] sm:text-xs font-semibold shadow-lg whitespace-nowrap ${
                     i === 1
                       ? 'bg-[#A78BFA] text-[#0D0D12] border-[#A78BFA]'
                       : 'bg-white/8 text-white border-white/15'
@@ -144,7 +144,7 @@ export function ProjectVisual({ project }: ProjectVisualProps) {
               </div>
             ))}
           </div>
-          <div className="rounded-xl bg-black/40 border border-[#A78BFA]/30 px-4 py-2 font-mono text-[10px] text-[#DDD6FE] tracking-wider">
+          <div className="rounded-xl bg-black/40 border border-[#A78BFA]/30 px-3 sm:px-4 py-2 font-mono text-[9px] sm:text-[10px] text-[#DDD6FE] tracking-wider">
             ChaCha20-Poly1305 · Ed25519 · X25519
           </div>
         </div>
