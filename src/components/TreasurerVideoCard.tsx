@@ -1,29 +1,21 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Play, Pause, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX, Play, Pause, Sparkles } from 'lucide-react';
 
 export function TreasurerVideoCard() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [started, setStarted] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const [isPortrait, setIsPortrait] = useState(false);
-
-  const handleLoadedMetadata = () => {
-    const v = videoRef.current;
-    if (v && v.videoHeight > v.videoWidth) {
-      setIsPortrait(true);
-    }
-  };
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
 
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
-    if (!started) setStarted(true);
     if (v.paused) {
       v.play().catch(() => {});
+      setPlaying(true);
     } else {
       v.pause();
+      setPlaying(false);
     }
   };
 
@@ -32,6 +24,10 @@ export function TreasurerVideoCard() {
     if (!v) return;
     v.muted = !v.muted;
     setMuted(v.muted);
+    if (v.paused) {
+      v.play().catch(() => {});
+      setPlaying(true);
+    }
   };
 
   return (
@@ -40,121 +36,92 @@ export function TreasurerVideoCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="mb-6 overflow-hidden rounded-3xl border border-white/15 bg-white/[0.03] grid grid-cols-1 lg:grid-cols-12 items-stretch"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#08080D] hover:border-[#FFCE00]/60 transition-colors"
     >
-      {/* Video Stage */}
-      <div
-        className={`relative bg-[#08080D] flex items-center justify-center overflow-hidden ${
-          isPortrait ? 'lg:col-span-5' : 'lg:col-span-7'
-        }`}
-      >
-        <div
-          className={`relative w-full flex items-center justify-center ${
-            isPortrait ? 'max-h-[460px] aspect-[9/16] mx-auto' : 'aspect-video'
-          }`}
-        >
-          <video
-            ref={videoRef}
-            src="/videos/treasurer-intro.mp4"
-            poster="/images/coding-club-family.jpg"
-            playsInline
-            preload="metadata"
-            controls={started}
-            onLoadedMetadata={handleLoadedMetadata}
-            onPlay={() => {
-              setStarted(true);
-              setPlaying(true);
-            }}
-            onPause={() => setPlaying(false)}
-            onEnded={() => setPlaying(false)}
-            className="w-full h-full object-contain bg-black"
-          />
+      {/* Top floating badge bar */}
+      <div className="pointer-events-none absolute top-4 left-4 right-4 z-20 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5214FF]/95 backdrop-blur-md text-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.18em] shadow-lg">
+          <Sparkles className="w-3 h-3 text-[#FFCE00]" />
+          Treasurer Intro
+        </span>
 
-          {/* Clean custom Play overlay before first playback */}
-          {!started && (
-            <button
-              type="button"
-              onClick={togglePlay}
-              data-cursor="PLAY ▸"
-              aria-label="Play Treasurer introduction video"
-              className="group absolute inset-0 flex flex-col items-center justify-center bg-black/40 hover:bg-black/25 transition-colors cursor-pointer"
-            >
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#FFCE00] text-black border-2 border-black shadow-[0_12px_36px_rgba(255,206,0,0.35)] transition-transform duration-300 group-hover:scale-110">
-                <Play className="w-8 h-8 fill-black ml-1" />
-              </span>
-              <span className="mt-4 rounded-full bg-black/80 border border-white/20 px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFCE00]">
-                Watch Intro
-              </span>
-            </button>
-          )}
-        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 px-2.5 py-1 font-mono text-[10px] text-white/90">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FFCE00] animate-pulse" />
+          {playing ? 'LIVE REEL' : 'PAUSED'}
+        </span>
       </div>
 
-      {/* Editorial Copy Column */}
+      {/* Auto-playing muted video stage (fills card height cleanly) */}
       <div
-        className={`p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6 ${
-          isPortrait ? 'lg:col-span-7' : 'lg:col-span-5'
-        }`}
+        onClick={toggleMute}
+        data-cursor={muted ? 'UNMUTE' : 'MUTE'}
+        className="relative flex-1 min-h-[380px] sm:min-h-[440px] lg:min-h-0 bg-black flex items-center justify-center cursor-pointer overflow-hidden"
       >
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5214FF] text-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-            <Sparkles className="w-3 h-3 text-[#FFCE00]" />
-            Treasurer Intro Video
-          </span>
-          <h3 className="mt-4 font-display uppercase text-3xl sm:text-4xl xl:text-5xl leading-[0.94] text-white">
-            Meet the <span className="text-[#FFCE00]">Treasurer</span>
-            <br />
-            of SRKR Coding Club
-          </h3>
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-white/75 max-w-md">
-            A quick hello introducing myself and my journey leading club operations, mentoring juniors, and building a stronger student tech community.
-          </p>
+        <video
+          ref={videoRef}
+          src="/videos/treasurer-intro.mp4"
+          poster="/images/coding-club-family.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          className="h-full w-full object-contain bg-black"
+        />
 
-          <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px]">
-            <span className="rounded-full bg-black/50 border border-white/15 px-3 py-1 text-white/90">
-              7+ Workshops
-            </span>
-            <span className="rounded-full bg-black/50 border border-white/15 px-3 py-1 text-white/90">
-              HackOverflow-2K25 &amp; 2K26
-            </span>
-            <span className="rounded-full bg-black/50 border border-white/15 px-3 py-1 text-white/90">
-              Student Awareness Events
-            </span>
-          </div>
-        </div>
+        {/* Subtle bottom vignette so controls stay crisp */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-        <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+        {/* Interactive bottom-left play/pause + prominent unmute CTA */}
+        <div
+          className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-2"
+          onClick={(e) => e.stopPropagation()}
+        >
           <button
             type="button"
             onClick={togglePlay}
-            data-cursor={playing ? 'PAUSE' : 'PLAY ▸'}
-            className="inline-flex items-center gap-2 rounded-full bg-[#FFCE00] hover:bg-white text-black px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+            aria-label={playing ? 'Pause intro video' : 'Play intro video'}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-black/80 hover:bg-white hover:text-black border border-white/25 text-white backdrop-blur-md transition-colors cursor-pointer"
           >
-            {playing ? (
+            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={muted ? 'Unmute intro video' : 'Mute intro video'}
+            data-cursor={muted ? 'UNMUTE' : 'MUTE'}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider backdrop-blur-md shadow-xl transition-all cursor-pointer ${
+              muted
+                ? 'bg-[#FFCE00] text-black hover:bg-white border border-black'
+                : 'bg-black/80 text-white hover:bg-[#FFCE00] hover:text-black border border-white/25'
+            }`}
+          >
+            {muted ? (
               <>
-                <Pause className="w-4 h-4 fill-black" />
-                Pause Video
+                <VolumeX className="w-4 h-4" />
+                Tap for Sound
               </>
             ) : (
               <>
-                <Play className="w-4 h-4 fill-black" />
-                {started ? 'Resume Video' : 'Play Intro'}
+                <Volume2 className="w-4 h-4" />
+                Sound On
               </>
             )}
           </button>
-
-          {started && (
-            <button
-              type="button"
-              onClick={toggleMute}
-              aria-label={muted ? 'Unmute video' : 'Mute video'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 hover:border-[#FFCE00] hover:text-[#FFCE00] px-4 py-2.5 font-mono text-xs font-semibold text-white transition-colors cursor-pointer"
-            >
-              {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-              {muted ? 'Unmute' : 'Sound On'}
-            </button>
-          )}
         </div>
+      </div>
+
+      {/* Clean caption footer */}
+      <div className="p-5 sm:p-6 bg-black/70 border-t border-white/10">
+        <h3 className="font-display uppercase text-2xl sm:text-[28px] leading-[0.96] text-white">
+          Meet the <span className="text-[#FFCE00]">Treasurer</span>
+        </h3>
+        <p className="mt-1.5 text-xs sm:text-sm text-white/70 leading-relaxed">
+          Quick intro on leading SRKR Coding Club operations, mentoring juniors, and running hackathons.
+        </p>
       </div>
     </motion.div>
   );
