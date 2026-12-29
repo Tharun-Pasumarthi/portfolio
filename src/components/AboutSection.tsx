@@ -21,6 +21,7 @@ import {
   MOMENTS,
 } from '../data/portfolioData';
 import { GitHubStats } from './GitHubStats';
+import { TreasurerVideoCard } from './TreasurerVideoCard';
 
 export function AboutSection() {
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
@@ -366,6 +367,7 @@ export function AboutSection() {
             <Camera className="w-4 h-4" />
             Moments &amp; Community
           </p>
+          <TreasurerVideoCard />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
             {MOMENTS.map((moment, idx) => (
               <motion.div
