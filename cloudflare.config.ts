@@ -5,6 +5,7 @@ export default defineConfig({
   worker: {
     name: 'tharun-portfolio',
     compatibilityDate: '2026-12-28',
+    domains: ['imtharun.com', 'www.imtharun.com'],
     entrypoint,
     assets: {
       notFoundHandling: 'single-page-application',
